@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>yourLoco</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>yourLoco</h1>
+    <p>Find shops near you that are really open right now.</p>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>About you</h2>
+      <input id="me-name" placeholder="Your name">
+      <input id="me-phone" type="tel" placeholder="Your phone number (10 digits)">
+      <button id="me-locate" class="light">Use my current location</button>
+      <p id="me-location" class="hint">Location not added yet.</p>
+      <label class="consent">
+        <input id="me-consent" type="checkbox">
+        Share my name, phone number and location with the shops I contact.
+      </label>
+      <button id="me-save">Save my details</button>
+      <p id="me-message" class="message"></p>
+    </section>
+
+    <h2>Shops near you</h2>
+    <div class="row">
+      <input id="search" type="search" placeholder="Search a shop or an item...">
+      <select id="radius">
+        <option value="2">Within 2 km</option>
+        <option value="5" selected>Within 5 km</option>
+        <option value="10">Within 10 km</option>
+        <option value="0">Any distance</option>
+      </select>
+    </div>
+    <div id="results"></div>
+
+    <section class="panel">
+      <h2>Update status</h2>
+      <div id="login-form">
+        <input id="login-phone" type="tel" placeholder="Your registered phone number">
+        <input id="login-pin" type="password" placeholder="Your PIN">
+        <button id="login-button">Log in</button>
+      </div>
+      <div id="owner-form" hidden>
+        <p id="owner-title" class="shop-title"></p>
+        <select id="owner-status">
+          <option value="open">Open</option>
+          <option value="closed">Closed</option>
+        </select>
+        <p class="hint">Your items (untick anything that is out of stock):</p>
+        <div id="owner-items"></div>
+        <textarea id="owner-new-items" rows="2"
+                  placeholder="Add new items, e.g. Milk 1 L - 90"></textarea>
+        <input id="owner-notice" placeholder="Short notice (optional)">
+        <button id="owner-save">Save update</button>
+        <h3>Customers who contacted you</h3>
+        <div id="owner-requests"></div>
+        <button id="logout-button" class="light">Log out</button>
+      </div>
+      <p id="owner-message" class="message"></p>
+    </section>
+
+    <section class="panel">
+      <h2>Register your business</h2>
+      <input id="reg-name" placeholder="Shop name">
+      <input id="reg-pan" placeholder="PAN or VAT number (9 digits)">
+      <label class="hint" for="reg-bill">Photo of your PAN/VAT bill (optional):</label>
+      <input id="reg-bill" type="file" accept="image/jpeg,image/png,image/webp">
+      <input id="reg-map" placeholder="Google Maps link of your shop">
+      <button id="reg-locate" class="light">Or use my current location</button>
+      <p id="reg-location" class="hint">Stand inside your shop when you press this.</p>
+      <textarea id="reg-items" rows="4"
+                placeholder="What do you sell? Write: item - price&#10;Rice 5 kg - 650&#10;Milk 1 L - 90"></textarea>
+      <input id="reg-phone" type="tel" placeholder="Your phone number (10 digits)">
+      <input id="reg-pin" type="password" placeholder="Choose a PIN (4 digits or more)">
+      <button id="reg-save">Register</button>
+      <p id="reg-message" class="message"></p>
+    </section>
+  </main>
+
+  <div id="toast" hidden></div>
+
+  <footer>
+    Made by Shaurya and Sarupya
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
