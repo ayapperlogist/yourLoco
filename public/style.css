@@ -1,0 +1,186 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #faf5f6;
+  color: #2b1a1d;
+}
+
+header {
+  background: #5e1a28;
+  color: white;
+  padding: 24px;
+  text-align: center;
+}
+
+h1 {
+  margin: 0;
+}
+
+h2 {
+  color: #5e1a28;
+}
+
+main {
+  max-width: 720px;
+  margin: auto;
+  padding: 16px;
+}
+
+input,
+select,
+textarea,
+button {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  margin: 6px 0;
+  font-size: 16px;
+  font-family: Arial, sans-serif;
+  border: 1px solid #dcc8cc;
+  border-radius: 8px;
+}
+
+button {
+  background: #7b2335;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.light,
+.small {
+  background: #f3e4e7;
+  color: #5e1a28;
+}
+
+.small {
+  width: auto;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+}
+
+.row select {
+  width: 40%;
+}
+
+.panel,
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  margin: 14px 0;
+  box-shadow: 0 1px 4px #ddd;
+}
+
+.card h3 {
+  margin: 0;
+}
+
+.badge {
+  float: right;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.open {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.closed {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.unknown {
+  background: #ffedd5;
+  color: #9a3412;
+}
+
+.hint {
+  color: #7a6468;
+}
+
+.old {
+  color: #c2410c;
+}
+
+.expired {
+  color: gray;
+}
+
+.notice {
+  background: #fef9c3;
+  padding: 8px;
+  border-radius: 8px;
+}
+
+.in-stock {
+  color: #166534;
+}
+
+.out-of-stock {
+  color: #991b1b;
+}
+
+a {
+  color: #7b2335;
+  margin-right: 16px;
+}
+
+.consent {
+  display: flex;
+  gap: 8px;
+}
+
+.consent input,
+.item-row input[type="checkbox"] {
+  width: auto;
+}
+
+.item-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.item-row span {
+  flex: 1;
+}
+
+.item-row input[type="number"] {
+  width: 110px;
+}
+
+.request {
+  border-top: 1px solid #eee;
+  padding: 8px 0;
+}
+
+.message,
+.shop-title {
+  font-weight: bold;
+}
+
+#toast {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  right: 20px;
+  background: #2b1a1d;
+  color: white;
+  padding: 12px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+footer {
+  text-align: center;
+  color: #7a6468;
+  padding: 20px;
+}
