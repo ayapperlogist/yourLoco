@@ -157,6 +157,26 @@ a {
   width: 110px;
 }
 
+.checkin {
+  background: #f3e4e7;
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin: 10px 0;
+}
+
+.checkin h3 {
+  margin: 0;
+}
+
+.checkin .light {
+  background: white;
+}
+
+.due {
+  background: #fee2e2;
+  border: 2px solid #991b1b;
+}
+
 .request {
   border-top: 1px solid #eee;
   padding: 8px 0;

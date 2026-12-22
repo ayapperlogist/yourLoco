@@ -309,6 +309,42 @@ function showOwnerForm() {
     requests = "<p class='hint'>Nobody has sent their details yet.</p>";
   }
   byId("owner-requests").innerHTML = requests;
+  showCheckIn();
+}
+
+function showCheckIn() {
+  if (!owner) {
+    return;
+  }
+  const lastTime = owner.shop.checkedInAt;
+  if (!lastTime) {
+    byId("checkin-time").textContent = "You have not confirmed yet. Please confirm every hour.";
+    byId("checkin-box").classList.add("due");
+    return;
+  }
+  const minutes = Math.floor((Date.now() - lastTime) / 60000);
+  if (minutes >= 60) {
+    byId("checkin-time").textContent = "Last confirmed " + minutes + " min ago. Please confirm now!";
+    byId("checkin-box").classList.add("due");
+  } else {
+    byId("checkin-time").textContent = "Last confirmed " + minutes + " min ago. Next check in " + (60 - minutes) + " min.";
+    byId("checkin-box").classList.remove("due");
+  }
+}
+
+async function checkIn(status) {
+  const result = await sendData("/api/shops/" + owner.shop.id + "/checkin", {
+    pin: owner.pin,
+    status: status,
+  });
+  if (result.ok) {
+    owner.shop = result.data;
+    showOwnerForm();
+    loadShops();
+    showMessage("Thanks! Customers can see your shop is " + status + ".");
+  } else {
+    byId("owner-message").textContent = result.data.error;
+  }
 }
 
 async function saveUpdate() {
@@ -409,9 +445,16 @@ byId("radius").addEventListener("change", showShops);
 byId("login-button").addEventListener("click", logIn);
 byId("logout-button").addEventListener("click", logOut);
 byId("owner-save").addEventListener("click", saveUpdate);
+byId("checkin-open").addEventListener("click", function () {
+  checkIn("open");
+});
+byId("checkin-closed").addEventListener("click", function () {
+  checkIn("closed");
+});
 byId("reg-locate").addEventListener("click", addShopLocation);
 byId("reg-save").addEventListener("click", register);
 
 showMyDetails();
 loadShops();
 setInterval(loadShops, 60000);
+setInterval(showCheckIn, 60000);
