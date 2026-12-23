@@ -74,6 +74,15 @@ function readItems(text) {
   return items;
 }
 
+function lineWithoutPrice(text) {
+  for (const line of text.split("\n")) {
+    if (line.trim() && readItems(line).length === 0) {
+      return line.trim();
+    }
+  }
+  return "";
+}
+
 function mapLinkFor(location) {
   return "https://www.google.com/maps?q=" + location.lat + "," + location.lng;
 }
@@ -356,6 +365,11 @@ async function saveUpdate() {
       available: row.querySelector("input[type=checkbox]").checked,
     });
   }
+  const badLine = lineWithoutPrice(byId("owner-new-items").value);
+  if (badLine) {
+    byId("owner-message").textContent = "Add a price to \"" + badLine + "\", like: Milk 1 L - 90";
+    return;
+  }
   for (const item of readItems(byId("owner-new-items").value)) {
     items.push(item);
   }
@@ -407,6 +421,12 @@ function readPhoto() {
 }
 
 async function register() {
+  const badLine = lineWithoutPrice(byId("reg-items").value);
+  if (badLine) {
+    byId("reg-message").textContent = "Add a price to \"" + badLine + "\", like: Rice 5 kg - 650";
+    return;
+  }
+
   let photo = null;
   try {
     photo = await readPhoto();

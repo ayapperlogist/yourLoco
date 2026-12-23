@@ -47,18 +47,57 @@ function makeLocation(lat, lng) {
   return { lat: lat, lng: lng };
 }
 
-function isGoogleMapsLink(link) {
+function isShortMapsLink(link) {
   return link.startsWith("https://maps.app.goo.gl/") ||
-    link.startsWith("https://goo.gl/maps/") ||
-    link.startsWith("https://www.google.com/maps");
+    link.startsWith("https://goo.gl/maps/");
 }
 
-function locationFromLink(link) {
-  const match = link.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/);
-  if (!match) {
-    return null;
+function isGoogleMapsLink(link) {
+  return isShortMapsLink(link) ||
+    link.startsWith("https://www.google.com/maps") ||
+    link.startsWith("https://maps.google.com/");
+}
+
+function findCoordinates(link) {
+  let text = link;
+  try {
+    text = decodeURIComponent(link);
+  } catch (error) {
+    text = link;
   }
-  return makeLocation(match[1], match[2]);
+  const patterns = [
+    /@(-?\d+\.\d+),(-?\d+\.\d+)/,
+    /!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/,
+    /[?&](?:q|ll|query)=(-?\d+\.\d+),\s*\+?(-?\d+\.\d+)/,
+    /\/search\/(-?\d+\.\d+),\s*\+?(-?\d+\.\d+)/,
+  ];
+  for (const pattern of patterns) {
+    const match = text.match(pattern);
+    if (match) {
+      return makeLocation(match[1], match[2]);
+    }
+  }
+  return null;
+}
+
+async function locationFromLink(link) {
+  let url = link;
+  for (let step = 0; step < 3; step++) {
+    const location = findCoordinates(url);
+    if (location) {
+      return location;
+    }
+    if (!isShortMapsLink(url)) {
+      return null;
+    }
+    try {
+      const response = await fetch(url, { redirect: "manual" });
+      url = response.headers.get("location") || "";
+    } catch (error) {
+      return null;
+    }
+  }
+  return null;
 }
 
 function cleanItems(items) {
@@ -163,7 +202,7 @@ function readBody(req) {
 function checkNewShop(data, shops, location) {
   if (!cleanText(data.name, 60)) return "Please enter your shop name";
   if (!isValidPan(data.pan)) return "PAN/VAT number must be 9 digits";
-  if (!location) return "Please add your shop's location";
+  if (!location) return "We could not find your shop's location. Paste the Google Maps link again, or press 'Or use my current location' inside your shop.";
   if (!isValidPhone(data.phone)) return "Phone number must be 10 digits";
   if (String(data.pin || "").length < 4) return "PIN must be at least 4 digits";
   for (const shop of shops) {
@@ -172,12 +211,15 @@ function checkNewShop(data, shops, location) {
   return "";
 }
 
-function registerShop(res, data, shops) {
+async function registerShop(res, data, shops) {
   let mapLink = cleanText(data.mapLink, 300);
   if (!isGoogleMapsLink(mapLink)) {
     mapLink = "";
   }
-  const location = makeLocation(data.lat, data.lng) || locationFromLink(mapLink);
+  let location = makeLocation(data.lat, data.lng);
+  if (!location && mapLink) {
+    location = await locationFromLink(mapLink);
+  }
 
   const problem = checkNewShop(data, shops, location);
   if (problem) {
